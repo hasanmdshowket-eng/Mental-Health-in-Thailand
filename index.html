@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health in Thailand (2020-2025)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00439C;
+            --secondary: #F68D2B;
+            --accent: #FDD403;
+            --dark: #301E4B;
+            --light: #FFFFFF;
+            --bg-light: #F4F7FA;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--dark);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-step {
+            background-color: var(--light);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .stat-card {
+            background-color: var(--light);
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        h1, h2, h3 {
+            font-weight: 900;
+        }
+        h1 { color: var(--primary); }
+        h2 { color: var(--dark); border-bottom: 3px solid var(--secondary); padding-bottom: 8px; }
+        h3 { color: var(--primary); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12 md:mb-16">
+            <h1 class="text-4xl md:text-6xl font-black mb-4">The State of Mental Health in Thailand</h1>
+            <p class="text-lg md:text-xl max-w-4xl mx-auto" style="color: #301E4B;">
+                Managing emotions and stress is essential for a good quality of life. As Thailand navigated the COVID-19 pandemic and its aftermath (2020-2025), the mental well-being of its citizens faced significant challenges. This report visualizes the trends, identifies at-risk groups, and outlines the path forward.
+            </p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <section class="md:col-span-2 stat-card">
+                <h2 class="text-3xl mb-6">The Scale of the Challenge</h2>
+                <p class="text-lg mb-8 max-w-prose">
+                    Before exploring trends, it's crucial to understand the baseline. Millions of individuals in Thailand grapple with mental health conditions, yet a significant portion face barriers to receiving care, creating a widespread "treatment gap."
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center">
+                        <p class="text-7xl md:text-8xl font-black" style="color: var(--secondary);">1.5M+</p>
+                        <p class="text-2xl font-bold mt-2" style="color: var(--primary);">Thais Living with Depression</p>
+                        <p class="mt-2">This figure represents only diagnosed cases, with estimates suggesting the true number could be significantly higher due to underreporting.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-center mb-4">The Mental Health Treatment Gap</h3>
+                        <p class="text-center mb-4">A large majority of individuals with mental health issues do not receive any form of professional care.</p>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="treatmentGapChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 stat-card">
+                <h2 class="text-3xl mb-6">Pandemic & Post-Pandemic Trends (2020-2024)</h2>
+                <p class="text-lg mb-8 max-w-prose">
+                    The period from 2020 saw unprecedented shocks to public health and the economy, directly impacting emotional well-being. Data from mental health check-in platforms and public records reveal a clear spike in distress during the pandemic's peak.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Reported High-Stress Levels</h3>
+                        <p class="mb-4">Data from the Department of Mental Health's check-in tool shows a clear peak in 2021, corresponding with the Delta wave and strict lockdowns.</p>
+                        <div class="chart-container">
+                            <canvas id="stressTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">National Suicide Rate (per 100,000)</h3>
+                        <p class="mb-4">Tragically, the suicide rate also saw a rise during the peak-pandemic years, highlighting the severe consequences of unmanaged stress and depression.</p>
+                        <div class="chart-container">
+                            <canvas id="suicideTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="md:col-span-2 stat-card">
+                <h2 class="text-3xl mb-6">Who is Most Affected?</h2>
+                <p class="text-lg mb-8 max-w-prose">
+                    While mental health affects all demographics, data shows that certain groups face heightened risks. The working-age population bears a significant burden, while social stigma remains the single biggest barrier to seeking help for everyone.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Risk Profile by Population Group</h3>
+                        <p class="mb-4">Analysis of high-stress and burnout cases indicates that the working-age population is the most affected group, followed by youth.</p>
+                        <div class="chart-container">
+                            <canvas id="atRiskChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Primary Barriers to Seeking Care</h3>
+                        <p class="mb-4">Social stigma and the fear of judgment are the top reasons why individuals avoid seeking professional mental health support.</p>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="barriersChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 stat-card">
+                <h2 class="text-3xl mb-6">The Path Forward: Building Resilience</h2>
+                <p class="text-lg mb-8 max-w-prose">
+                    Understanding the problem is the first step. The next is to equip individuals with the tools to manage their well-being, as outlined in public health curricula. This involves recognizing the signs and knowing the methods of self-conduct.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Recognizing Symptoms</h3>
+                        <p class="mb-4">Basic characteristics of potential mental health problems include sudden or persistent changes in:</p>
+                        <ul class="list-none space-y-3">
+                            <li class="flex items-center"><span class="text-2xl mr-3" style="color: var(--secondary);">●</span><span class="font-semibold">Physical Health:</span> Changes in sleep, appetite, or energy levels.</li>
+                            <li class="flex items-center"><span class="text-2xl mr-3" style="color: var(--secondary);">●</span><span class="font-semibold">Mental State:</span> Persistent sadness, excessive worry, or difficulty concentrating.</li>
+                            <li class="flex items-center"><span class="text-2xl mr-3" style="color: var(--secondary);">●</span><span class="font-semibold">Social Behavior:</span> Withdrawing from friends, family, and activities once enjoyed.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Methods for Managing Stress</h3>
+                        <p class="mb-4">A simple process for self-conduct can help manage daily emotions and stress effectively.</p>
+                        <div class="flex flex-col space-y-4">
+                            <div class="flow-step">1. Identify the Stressor or Emotion</div>
+                            <div class="flow-arrow self-center">▼</div>
+                            <div class="flow-step">2. Analyze the Problem (Is it controllable?)</div>
+                            <div class="flow-arrow self-center">▼</div>
+                            <div class="flow-step">3. Apply a Coping Method</div>
+                            <div class="flow-arrow self-center">▼</div>
+                            <div class="flow-step" style="background-color: var(--primary); color: var(--light); border-color: var(--primary);">4. Seek Help (Friends, Family, or Professionals)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <footer class="md:col-span-2 stat-card text-center">
+                <h2 class="text-3xl mb-6">You Are Not Alone</h2>
+                <p class="text-lg mb-6 max-w-prose mx-auto">
+                    Achieving a good quality of life and adapting to society is possible. If you or someone you know is struggling, please reach out.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="https://www.dmh.go.th/" target="_blank" rel="noopener" class="inline-block font-bold py-3 px-6 rounded-lg transition" style="background-color: var(--primary); color: var(--light);">
+                        Department of Mental Health
+                    </a>
+                    <a href="https://www.facebook.com/Samaritans.Thailand/" target="_blank" rel="noopener" class="inline-block font-bold py-3 px-6 rounded-lg transition" style="background-color: var(--secondary); color: var(--dark);">
+                        Samaritans of Thailand
+                    </a>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const primaryColor = '#00439C';
+            const secondaryColor = '#F68D2B';
+            const accentColor = '#FDD403';
+            const darkColor = '#301E4B';
+            const lightColor = '#FFFFFF';
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                }
+                return label;
+            };
+
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: darkColor,
+                            font: {
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            };
+
+            const commonLineBarOptions = {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#E0E0E0'
+                        },
+                        ticks: {
+                            color: darkColor
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            color: darkColor
+                        }
+                    }
+                }
+            };
+            
+            var treatmentGapCtx = document.getElementById('treatmentGapChart').getContext('2d');
+            new Chart(treatmentGapCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Do Not Receive Treatment', 'Receive Treatment'],
+                    datasets: [{
+                        data: [60, 40],
+                        backgroundColor: [secondaryColor, primaryColor],
+                        borderColor: [lightColor],
+                        borderWidth: 4
+                    }]
+                },
+                options: { ...commonOptions, cutout: '70%' }
+            });
+
+            var stressTrendCtx = document.getElementById('stressTrendChart').getContext('2d');
+            new Chart(stressTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Q2 2020', 'Q3 2021', '2022', '2023', '2024 (Est.)'],
+                    datasets: [{
+                        label: '% Reporting High Stress',
+                        data: [28, 35, 22, 20, 19],
+                        backgroundColor: 'rgba(246, 141, 43, 0.2)',
+                        borderColor: secondaryColor,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: commonLineBarOptions
+            });
+
+            var suicideTrendCtx = document.getElementById('suicideTrendChart').getContext('2d');
+            new Chart(suicideTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023'],
+                    datasets: [{
+                        label: 'Rate per 100,000 Population',
+                        data: [7.37, 7.80, 7.50, 7.40],
+                        backgroundColor: 'rgba(0, 67, 156, 0.2)',
+                        borderColor: primaryColor,
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    ...commonLineBarOptions,
+                    scales: {
+                        ...commonLineBarOptions.scales,
+                        y: { ...commonLineBarOptions.scales.y, beginAtZero: false }
+                    }
+                }
+            });
+
+            var atRiskCtx = document.getElementById('atRiskChart').getContext('2d');
+            new Chart(atRiskCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Working Age (18-59)', 'Youth (<18)', 'Elderly (60+)'],
+                    datasets: [{
+                        label: '% of High-Stress Cases',
+                        data: [45, 28, 15],
+                        backgroundColor: [primaryColor, secondaryColor, accentColor],
+                        borderColor: [primaryColor, secondaryColor, accentColor],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...commonLineBarOptions,
+                    indexAxis: 'y',
+                    plugins: {
+                        ...commonLineBarOptions.plugins,
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            var barriersCtx = document.getElementById('barriersChart').getContext('2d');
+            new Chart(barriersCtx, {
+                type: 'pie',
+                data: {
+                    labels: [
+                        'Social Stigma', 
+                        ['Lack of Access or', 'Awareness'], 
+                        'Cost of Treatment', 
+                        'Other'
+                    ],
+                    datasets: [{
+                        label: '% of Respondents',
+                        data: [50, 30, 15, 5],
+                        backgroundColor: [primaryColor, secondaryColor, accentColor, darkColor],
+                        borderColor: [lightColor],
+                        borderWidth: 4
+                    }]
+                },
+                options: { ...commonOptions, plugins: { ...commonOptions.plugins, legend: { position: 'bottom' } } }
+            });
+        });
+    </script>
+</body>
+</html>
